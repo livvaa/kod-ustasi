@@ -90,6 +90,26 @@ button:disabled{cursor:default}
 .review li b{display:block;margin-bottom:3px}
 .review li small{color:var(--muted)}
 .homebtn{margin-top:10px;width:100%}
+.home-tools{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.home-tools .ghost{width:100%}
+.screen-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 14px}
+.screen-title h2{font-size:19px;font-weight:700;margin:0;letter-spacing:-.2px}
+.count{font-size:12px;color:var(--muted)}
+.search{width:100%;height:46px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fff;font:inherit;color:var(--ink);margin-bottom:12px;outline:none;appearance:none}
+.search:focus{border-color:var(--accent);box-shadow:0 0 0 2px var(--active)}
+.catalog-rows{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.catalog-rows li{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:10px;min-height:43px;padding:10px 13px;border-bottom:1px solid var(--line);font-size:13px}
+.catalog-rows li:last-child{border-bottom:0}
+.catalog-rows li b{font-size:15px;color:var(--accent);font-variant-numeric:tabular-nums}
+.catalog-rows li span{overflow-wrap:anywhere}
+.catalog-rows .empty{display:block;color:var(--muted)}
+.study-stats{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-bottom:16px;border:1px solid var(--line);border-radius:8px;background:#fafbfc}
+.study-card{min-height:180px;padding:24px 15px}
+.study-card .study-code{font-size:48px;font-weight:730;line-height:1.1;color:var(--accent);font-variant-numeric:tabular-nums}
+.study-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}
+.study-actions .primary{margin:0}
+#studyDone{text-align:center;padding:22px 0}
+#studyDone h2{font-size:22px;margin:0 0 10px}
 #reviewTitle{font-size:15px;font-weight:700;margin:24px 0 0}
 .sr{position:absolute;width:1px;height:1px;clip:rect(0,0,0,0);overflow:hidden}
 .compact .answers{gap:7px}
@@ -109,7 +129,14 @@ button:disabled{cursor:default}
 <button class="level" data-level="3" aria-pressed="false"><strong>Usta</strong><span>Sadece metin · 6 seçenek</span></button></div>
 <div class="heading-row"><h2>Ürünler</h2></div><label class="filter-row"><div><strong>Bakliyat ve tahıllar</strong></div><input type="checkbox" id="includeBakliyat" aria-label="Bakliyat ve tahıllar"></label>
 <div class="heading-row"><h2>Soru sayısı</h2></div><div class="lengths"><button class="length" data-length="10" aria-pressed="false">10</button><button class="length" data-length="20" aria-pressed="true">20</button><button class="length" data-length="40" aria-pressed="false">40</button><button class="length" data-length="247" aria-pressed="false">Tümü</button></div>
-<button id="start" class="primary">Başla</button></section>
+<button id="start" class="primary">Başla</button><div class="home-tools"><button id="openCatalog" class="ghost">Liste</button><button id="openStudy" class="ghost">Eğitim</button></div></section>
+<section id="catalog" class="screen" hidden><button id="catalogBack" class="back-btn">‹ Ana sayfa</button><div class="screen-title"><h2>Ürün listesi</h2><span id="catalogCount" class="count">247 ürün</span></div>
+<label class="sr" for="catalogSearch">Kod veya ürün adı</label><input class="search" id="catalogSearch" type="search" placeholder="Kod veya ürün adı" autocomplete="off"><ul class="catalog-rows" id="catalogRows" aria-label="Ürün kodları"></ul></section>
+<section id="study" class="screen" hidden><button id="studyBack" class="back-btn">‹ Ana sayfa</button><div class="screen-title"><h2>Eğitim</h2></div>
+<div class="study-stats"><div class="stat"><span>ÖĞRENİLEN</span><b id="studyLearned">0</b></div><div class="stat"><span>KALAN</span><b id="studyRemaining">0</b></div></div>
+<div id="studyCard" class="question-card study-card"><h2 id="studyName"></h2><div class="study-code" id="studyCode" hidden></div></div>
+<button class="primary" id="studyReveal">Kodu göster</button><div class="study-actions" id="studyActions" hidden><button class="ghost" id="studyRepeat">Tekrar</button><button class="primary" id="studyKnown">Öğrendim</button></div>
+<div id="studyDone" hidden><h2>Eğitim tamamlandı</h2><button class="primary" id="studyRestart">Tekrar başla</button></div></section>
 <section id="game" class="screen" hidden><button id="quit" class="back-btn">‹ Ana sayfa</button><div class="scorebar"><div class="stat"><span>SORU</span><b id="step">1/20</b></div><div class="stat"><span>PUAN</span><b class="gold" id="score">0</b></div><div class="stat"><span>SERİ</span><b id="streak">0</b></div></div><div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill"></div></div>
 <div id="qcard" class="question-card"><button id="speak" class="read" aria-label="Soruyu sesli oku"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg></button><div id="prompt" class="prompt"></div><div id="art" class="illustration"></div><h2 id="question"></h2></div><div id="answers" class="answers" aria-label="Cevap seçenekleri"></div><div id="feedback" role="status" aria-live="polite" class="feedback"></div><div class="button-row"><button id="skip" class="ghost skip">Pas geç ›</button><button id="next" class="primary" hidden>Sonraki soru</button></div></section>
 <section id="end" class="screen" hidden><div class="result"><h1 id="resultTitle">Oturum özeti</h1><h2 id="finalScore">0</h2><p>Toplam puan</p><div class="results-stats"><div class="stat"><span>DOĞRU</span><b id="correctCount">0</b></div><div class="stat"><span>YANLIŞ / PAS</span><b id="wrongCount">0</b></div><div class="stat"><span>BAŞARI</span><b id="accuracy">0%</b></div></div></div><button id="again" class="primary">Yeni tur</button><button id="retry" class="ghost homebtn">Hataları tekrar çalış</button><button id="return" class="ghost homebtn">Ana sayfa</button><h3 id="reviewTitle">Tekrar edilecek ürünler</h3><ul id="review" class="review"></ul></section></main>
@@ -159,12 +186,21 @@ function shape(kind,c,l,i){const stroke="#5c40254d";const ellipse=(rx,ry)=>'<ell
  default:return ellipse(12,9)
  }}
 function artwork(item){let [c,l,k]=MOTIFS[item.cat],points=[[-53,-4],[-29,-13],[0,-16],[30,-12],[53,-2],[-39,17],[-12,11],[15,13],[39,19],[-20,29],[15,31]];let elems=points.map(([x,y],i)=>'<g transform="translate('+ (80+x)+' '+(46+y)+') rotate('+(((item.id*7+i*37)%100)-50)+') scale('+((i%3===0)?0.85:0.72)+')">'+shape(k,c,l,i)+'</g>').join('');return '<svg viewBox="0 0 160 98" role="img" aria-label="Temsili ürün çizimi"><ellipse cx="80" cy="83" rx="63" ry="8" fill="#a6986c" opacity=".24"/><ellipse cx="80" cy="52" rx="73" ry="42" fill="#dedcc3" stroke="#bfc8ab" stroke-width="2"/><ellipse cx="80" cy="49" rx="65" ry="35" fill="#f9f1d8" stroke="#dbcfab" stroke-width="2"/>'+elems+'</svg>';}
-let level=0,length=20,session=null,sound=true,ctx=null;
+let level=0,length=20,session=null,studySession=null,sound=true,ctx=null;
 function availableItems(){return $('includeBakliyat').checked?ITEMS:ITEMS.filter(x=>!x.bakliyat)}
 function updateProductCount(){$('productCount').textContent=availableItems().length+' ürün'}
-function screen(id){for(let s of ['home','game','end'])$(s).hidden=s!==id;window.scrollTo(0,0);}
+function screen(id){for(let s of ['home','game','end','catalog','study'])$(s).hidden=s!==id;$('productCount').textContent=(id==='catalog'?ITEMS.length:availableItems().length)+' ürün';window.scrollTo(0,0);}
 function tone(type){if(!sound)return;try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume().catch(()=>{});let notes=type==='good'?[523,659,784]:type==='bad'?[295,196]:type==='win'?[523,659,784,1047]:[392];notes.forEach((f,i)=>{let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+.07*i;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.09,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+.14);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+.16)})}catch{}}
 function speak(){if(!sound||!session||!('speechSynthesis'in window))return;const q=session.q;if(!q)return;let utter=new SpeechSynthesisUtterance(q.type==='name'?q.item.name+' ürününün kodu nedir?':q.item.code.split('').join(' ')+' kodu hangi ürüne ait?');utter.lang='tr-TR';utter.rate=.9;window.speechSynthesis.cancel();window.speechSynthesis.speak(utter)}
+const catalogItems=[...ITEMS].sort((a,b)=>a.name.localeCompare(b.name,'tr-TR')||Number(a.code)-Number(b.code));
+function searchItems(query){const terms=normalize(query).trim().split(/\s+/).filter(Boolean);return catalogItems.filter(item=>terms.every(term=>item.code.includes(term)||normalize(item.name).includes(term)))}
+function renderCatalog(){const matches=searchItems($('catalogSearch').value);$('catalogCount').textContent=matches.length+' ürün';const rows=$('catalogRows');rows.replaceChildren();if(!matches.length){const li=document.createElement('li');li.className='empty';li.textContent='Sonuç bulunamadı';rows.append(li);return}const fragment=document.createDocumentFragment();for(const item of matches){const li=document.createElement('li'),code=document.createElement('b'),name=document.createElement('span');code.textContent=item.code;name.textContent=item.name;li.append(code,name);fragment.append(li)}rows.append(fragment)}
+function openCatalog(){$('catalogSearch').value='';screen('catalog');renderCatalog()}
+function beginStudy(){studySession={pending:shuffle(availableItems()),learned:0,revealed:false};screen('study');renderStudy()}
+function renderStudy(){const s=studySession,item=s.pending[0],done=!item;$('studyLearned').textContent=s.learned;$('studyRemaining').textContent=s.pending.length;$('studyCard').hidden=done;$('studyReveal').hidden=done;$('studyActions').hidden=true;$('studyDone').hidden=!done;s.revealed=false;$('studyCode').hidden=true;$('studyCode').textContent='';$('studyName').textContent=item?.name||''}
+function revealStudy(){const s=studySession;if(!s?.pending.length||s.revealed)return;s.revealed=true;$('studyCode').textContent=s.pending[0].code;$('studyCode').hidden=false;$('studyReveal').hidden=true;$('studyActions').hidden=false;};
+function rateStudy(known){const s=studySession;if(!s?.revealed||!s.pending.length)return;const item=s.pending.shift();if(known){s.learned++;tone('good')}else{s.pending.push(item);tone('tap')}renderStudy()}
+function leaveStudy(){studySession=null;screen('home')}
 function chooseLevel(n){level=n;document.querySelectorAll('.level').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.level===n)));tone('tap')}
 function chooseLength(n){length=n;document.querySelectorAll('.length').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.length===n)));tone('tap')}
 function begin(custom){let available=availableItems(),allowed=new Set(available.map(x=>x.id)),pool=custom?custom.filter(x=>allowed.has(x.id)):shuffle(available).slice(0,length);if(!pool.length)return;session={pool,available,idx:0,score:0,streak:0,correct:0,misses:[],locked:false,q:null};tone('tap');screen('game');render()}
@@ -177,6 +213,8 @@ function advance(){if(!session?.locked)return;if(++session.idx===session.pool.le
 function finish(){let s=session,acc=Math.round(s.correct/s.pool.length*100);tone('win');$('resultTitle').textContent='Oturum özeti';$('finalScore').textContent=s.score;$('correctCount').textContent=s.correct;$('wrongCount').textContent=s.misses.length;$('accuracy').textContent=acc+'%';$('review').replaceChildren();$('retry').hidden=!s.misses.length;$('reviewTitle').hidden=!s.misses.length;for(let m of s.misses){let li=document.createElement('li'),b=document.createElement('b'),small=document.createElement('small');b.textContent=m.item.code+' · '+m.item.name;small.textContent=m.selected===null?'Pas geçildi':'Senin cevabın: '+m.selected;li.append(b,small);$('review').append(li)}screen('end')}
 document.querySelectorAll('.level').forEach(b=>b.onclick=()=>chooseLevel(+b.dataset.level));document.querySelectorAll('.length').forEach(b=>b.onclick=()=>chooseLength(+b.dataset.length));
 $('includeBakliyat').onchange=()=>{updateProductCount();tone('tap')};updateProductCount();
+$('openCatalog').onclick=openCatalog;$('catalogSearch').addEventListener('input',renderCatalog);$('catalogBack').onclick=()=>screen('home');
+$('openStudy').onclick=beginStudy;$('studyReveal').onclick=revealStudy;$('studyRepeat').onclick=()=>rateStudy(false);$('studyKnown').onclick=()=>rateStudy(true);$('studyRestart').onclick=beginStudy;$('studyBack').onclick=leaveStudy;
 $('start').onclick=()=>begin();$('sound').onclick=()=>{sound=!sound;$('sound').innerHTML=sound?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zM16 9l5 6M21 9l-5 6"/></svg>';$('sound').setAttribute('aria-pressed',String(sound));$('sound').setAttribute('aria-label',sound?'Sesi kapat':'Sesi aç');$('speak').disabled=!sound;if(sound)tone('tap');else if('speechSynthesis'in window)window.speechSynthesis.cancel()};
 $('speak').onclick=speak;$('skip').onclick=()=>answer(null,null);$('next').onclick=advance;$('again').onclick=()=>begin();$('retry').onclick=()=>begin(shuffle(session.misses.map(m=>m.item)));$('return').onclick=$('quit').onclick=()=>{session=null;screen('home');if('speechSynthesis'in window)window.speechSynthesis.cancel()};
 document.addEventListener('keydown',e=>{if($('game').hidden||!session||e.repeat)return;if(session.locked&&e.key==='Enter'&&document.activeElement!==$('next')){e.preventDefault();advance();return}if(!session.locked){let key=e.key.toUpperCase(),i='ABCDEF'.indexOf(key);if(/^\d$/.test(key))i=+key-1;if(i>=0&&i<session.q.options.length){e.preventDefault();$('answers').children[i].click()}}});
